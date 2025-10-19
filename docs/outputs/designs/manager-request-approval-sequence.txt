@@ -1,0 +1,37 @@
+title Manager Approval Flow
+
+actor Manager
+participant UI
+participant System
+
+Manager->UI: Open Requests dashboard
+UI->System: Get team requests
+System-->UI: Pending/approved/rejected list
+UI-->Manager: Show table
+
+Manager->UI: Select request
+UI->System: Get details
+System-->UI: Employee, type, dates, reason
+UI-->Manager: Show details
+
+Manager->UI: Approve/Reject
+
+alt Reject
+    UI-->Manager: Enter reason
+    Manager->UI: Submit with reason
+else Approve
+    Manager->UI: Submit with optional comment
+end
+
+UI->System: Submit decision
+
+System->System: Check manager permission
+
+alt Not authorized
+    UI-->Manager: Access denied
+else Authorized
+    System->System: Update status + log + notify employee
+    UI-->Manager: Success (read-only now)
+end
+
+note over System: Rules: Direct manager only, read-only after decision, rejection needs reason, audit trail, notifications

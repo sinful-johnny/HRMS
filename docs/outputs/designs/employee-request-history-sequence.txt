@@ -1,0 +1,32 @@
+title Employee Request History Flow
+
+actor Employee
+participant UI
+participant System
+
+Employee->UI: Open My Requests
+UI->System: Get my request history
+System-->UI: All requests: pending, approved, rejected, cancelled
+UI-->Employee: Show table with type, date, status, actions
+
+Employee->UI: Sort/Filter by date/type/status
+UI->System: Apply filters
+System-->UI: Filtered results
+UI-->Employee: Update table
+
+Employee->UI: Click View Detail
+UI->System: Get request details
+System-->UI: Full details + manager comments + approval time
+UI-->Employee: Show detail modal
+
+Employee->UI: Click Cancel (if pending)
+UI->System: Cancel request
+
+alt Not pending
+    UI-->Employee: Cannot cancel
+else Pending
+    System->System: Set cancelled + log + notify manager
+    UI-->Employee: Cancelled
+end
+
+note over System: Rules: Own requests only, history preserved, sorting/filtering available, cancel pending only

@@ -1,0 +1,37 @@
+title Employee Request Flow
+
+actor Employee
+participant UI
+participant System
+
+Employee->UI: Create request
+UI->System: Get types
+System-->UI: Paid/Unpaid Leave, Paid/Unpaid Sick, WFH
+UI-->Employee: Select type & fill form
+UI->System: Submit
+
+System->System: Validate (dates, policy, rules)
+
+alt Invalid
+    System-->UI: Errors
+    UI-->Employee: Fix & resubmit
+else Valid
+    System->System: Save Pending + log + notify manager
+    UI-->Employee: Success
+end
+
+Employee->UI: View My Requests
+UI->System: Get requests
+System-->UI: List with status
+
+Employee->UI: Cancel Pending request
+UI->System: Cancel
+
+alt Not Pending
+    UI-->Employee: Cannot cancel
+else Pending
+    System->System: Set Cancelled + log + notify
+    UI-->Employee: Cancelled
+end
+
+note over System: Rules: Pending→Cancel, no overlap, 30-day limit, audit trail, manager notifications
